@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>凡人传 · 米白宣纸</title>
+<style>
+:root{--ink:#342f24;--gray:#645a46;--green:#37543f;--pale:#e5e3cd;--paper:#f7efd9;--line:#c8b996;--serif:"Songti SC","STSong","Noto Serif CJK SC",serif;--hover:#eae1cb;--white:#fff9e9;--deep:#253f30;--quiet:#554c3d;--muted:#73674f;--outline:#acb196;--empty:#ad9f83;--reply:#e4e3cb;--dark:#2d4032;--badge:#d9dec5;--field:#ac9877;--palehover:#ece5d4}
+html,body{overflow-x:clip}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 "PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+button,textarea{font:inherit;color:inherit}button{display:inline-flex;justify-content:center;align-items:center;gap:9px;min-height:46px;padding:9px 14px;background:none;border:0;border-radius:10px;cursor:pointer;transition:background .16s,color .16s,border-color .16s}
+button:hover{background:var(--hover);color:var(--green)}:focus-visible{outline:3px solid var(--green);outline-offset:3px}h1:focus{outline:none}svg{flex:none;vertical-align:middle}
+header,.row,nav,.actions,.legend,.brand,.tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.row{justify-content:space-between}
+header{border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr auto 1fr;padding:0 5%;background:var(--white);min-height:76px}
+.brand{font-weight:650;font-size:23px;gap:9px;letter-spacing:.04em}.brand svg{color:var(--green)}nav{gap:24px}
+nav button{border-radius:0;padding:0 10px;min-height:76px;font-size:16px;color:var(--gray)}nav button:hover{background:none}
+nav [aria-current]{color:var(--green);font-weight:600;box-shadow:inset 0 -3px var(--green)}
+.tools{justify-self:end;color:var(--gray);font-size:15px}.avatar{background:var(--pale);color:var(--green);width:36px;height:36px;border-radius:50%;text-align:center;line-height:36px;font-weight:600}
+main{max-width:860px;padding:clamp(32px,6vh,68px) 32px 42px;margin:auto}
+main[data-page=book]{max-width:800px}
+h1,h2,h3,p{margin:0}h1{font-weight:580;font-size:clamp(28px,3vw,38px);line-height:1.42;letter-spacing:-.025em;margin:12px 0 16px;text-wrap:balance}
+h2{font-weight:550;font-size:21px;margin:24px 0 10px}
+small,footer,.hint,.sub{color:var(--gray);font-size:15px}.green{color:var(--green)}
+.primary{color:var(--white);background:var(--green);border-radius:40px;padding:13px 26px;font-weight:500}
+.primary:hover{background:var(--deep);color:var(--white)}.actions{margin:26px 0;gap:12px}
+.border{border:1px solid var(--line);background:var(--white)}
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:15px;color:var(--green);font-weight:500}
+.eyebrow:before{content:"";height:1px;width:24px;background:currentColor}
+.lead{padding:6px 0 14px}.lead h1{font-size:clamp(33px,4.1vw,48px);font-family:var(--serif);font-weight:600;margin:16px 0 10px}
+.lead p{font-size:18px;color:var(--quiet)}.lead .actions{margin:25px 0 18px}
+.topicHead{border-top:1px solid var(--line);padding-top:27px;margin-top:10px}
+.topicHead h2{margin:0}.topicHead b{color:var(--green);font-size:18px;font-weight:600}
+.topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:19px 0}
+.topic{min-height:76px;border:1px solid var(--line);background:var(--white);padding:16px 18px;justify-content:flex-start;gap:13px;border-radius:12px;text-align:left}
+.topic .symbol{color:var(--muted);display:flex}.topic:hover{border-color:var(--green);background:var(--palehover)}
+.topic.done,.topic.lit{color:var(--green);background:var(--pale);border-color:var(--outline)}
+.topic.done:hover,.topic.lit:hover{border-color:var(--green)}
+.topic.lit .symbol,.topic.done .symbol{color:var(--green)}
+.mark{display:inline-grid;place-items:center;flex:none;border-radius:50%;width:16px;height:16px;color:var(--green);margin-left:auto;border:1px solid var(--empty)}
+.lit .mark{border:1px solid var(--green)}.lit .mark:after{content:"";border-radius:50%;width:8px;height:8px;background:currentColor}
+.done .mark{background:var(--green);color:var(--white);border:0}.legend{font-size:14px;color:var(--gray);gap:22px}.legend span{display:flex;gap:7px;align-items:center}
+.center{text-align:center;padding:6vh 0 0}.center h1{margin:20px auto 32px}.center .actions,.composer .actions{justify-content:center}
+.center .heroIcon{display:inline-grid;place-items:center;border-radius:50%;width:70px;height:70px;background:var(--pale);color:var(--green);margin:12px auto}
+.timer{font:500 50px/1.5 system-ui;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.chat{padding:38px 0 46px;min-height:36vh}
+.chat h1{font-size:clamp(22px,2.5vw,28px);font-weight:500;max-width:90%;margin-top:8px}
+.reply{background:var(--reply);color:var(--dark);width:fit-content;margin:20px 0 30px auto;padding:16px 20px;border-radius:17px 17px 2px 17px;max-width:84%;white-space:pre-wrap;overflow-wrap:anywhere}
+.composer{text-align:center;border-top:1px solid var(--line)}.composer .actions{margin:22px 0 10px}.composer .primary{min-width:192px;min-height:58px;font-size:19px}
+.soundline{display:flex;height:48px;gap:5px;align-items:center;justify-content:center;margin:12px auto}
+.soundline i{width:3px;height:var(--height);background:var(--green);border-radius:8px;animation:pulse 1.35s ease-in-out infinite alternate;animation-delay:var(--delay)}
+@keyframes pulse{from{transform:scaleY(.26)}to{transform:scaleY(1)}}
+.entry{width:100%;justify-content:space-between;text-align:left;border-bottom:1px solid var(--line);border-radius:0;padding:16px 6px;gap:12px;font-size:18px}
+.entry>span:last-child{color:var(--gray);display:flex;align-items:center;gap:12px}
+.new{font-size:13px;color:var(--green);background:var(--badge);display:inline-block;padding:2px 8px;border-radius:5px;margin-left:10px;vertical-align:middle}
+.chapter{font-size:15px;color:var(--green);margin-top:34px;font-weight:550}
+article{padding:32px 0 8px}article h1{font-family:var(--serif);font-size:clamp(32px,4vw,43px);font-weight:600;margin:15px 0 25px}
+.para,.prose{display:block;font:21px/2 var(--serif);width:100%;text-align:left;overflow-wrap:anywhere;white-space:pre-wrap;padding:11px 0}
+.para:hover{background:var(--pale);box-shadow:0 0 0 8px var(--pale)}
+textarea{width:100%;background:var(--white);min-height:200px;resize:vertical;padding:18px;font-size:20px;line-height:1.85;border:1px solid var(--field);border-radius:10px;margin:20px 0 0}
+hr{margin:25px 0;border:0;border-top:1px solid var(--line)}
+figure{text-align:center;margin:26px auto}img{max-width:100%;max-height:480px}.qr{display:flex;align-items:center;gap:18px;margin:42px 0 20px}.qr svg{border:1px solid var(--line);padding:10px}
+.print{text-align:center}.print .prose{text-indent:2em}.words{margin:22px auto 0;max-width:32em;text-align:left}
+details{margin:20px 0}summary{cursor:pointer;padding:10px 0;color:var(--green)}
+footer{text-align:center;padding:14px 18px 30px;font-size:13px}
+@media(max-width:720px){header{display:flex;padding:0 14px;min-height:62px;gap:4px}.avatar{display:none}nav{gap:2px}nav button{font-size:15px;padding:0 9px;min-height:62px}.brand{font-size:18px;gap:5px}.tools button{padding:6px;font-size:14px}.tools svg{display:none}
+main{padding:28px 18px}.topics{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.topic{padding:12px;gap:8px;min-height:64px;font-size:16px}.topic svg{width:21px}.topic .mark svg{width:12px}.legend{gap:10px}.lead p{font-size:16px}.lead .actions{margin-top:20px;gap:4px}.actions{gap:6px}.primary{padding:12px 17px}.prose,.para{font-size:19px}.chat{padding:30px 0}.row button{padding-inline:6px}.center{padding:3vh 0 0}.entry{font-size:16px}.entry>span:last-child{gap:4px}.topicHead{padding-top:19px}}
+@media(max-width:430px){.tools button{font-size:0;gap:0}.tools svg{display:block}.topic{padding:9px;gap:6px}.topic .symbol svg{width:18px}.mark{width:14px;height:14px}.legend{font-size:13px}.topics{gap:7px}.topic{font-size:15px}.lead button:not(.primary){padding-inline:10px}nav button{padding-inline:7px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+body{min-height:100vh;isolation:isolate}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:var(--fibres);background-size:530px 530px;mix-blend-mode:multiply}
+header{background:rgba(229,211,175,.24);border-bottom:3px double var(--line)}
+.brand,h1,h2,.topic,.entry{font-family:var(--serif)}
+.brand{letter-spacing:.1em;font-size:24px}.topic{font-weight:600;font-size:18px}
+.topic,.topic.lit,.topic.done,.border,textarea,.reply,.avatar{border-radius:4px}
+.topic{background:#fff8e543;box-shadow:inset 0 0 0 3px #fff8e53d}
+.topic.done,.topic.lit{background:#6979581c}
+.primary{border-radius:6px;box-shadow:inset 0 0 0 1px #243d3180,0 2px 2px #45351317}
+.lead h1{letter-spacing:.015em}
+.topicHead{border-top:3px double var(--line)}
+.reply{background:#647a5420;border-left:2px solid #687459;max-width:min(92%,540px)}
+.reply audio,.prose audio{display:block;width:min(330px,100%);max-width:100%;margin:9px 0}
+.reply a,.prose a{font:15px/1.6 system-ui;color:var(--green);text-underline-offset:4px}
+.reply small{display:block}
+.composer{padding:4px 0 12px}.composer .actions{margin-top:16px}
+.print{outline:1px solid var(--line);outline-offset:14px;margin:28px 12px;padding:20px 14px}
+@media(max-width:480px){.topic{font-size:15px}.brand{font-size:18px}.reply{padding:13px;max-width:100%}.composer .primary{min-width:148px}.composer .actions{gap:4px}}
+:root{
+  --paper:#fcfaf4;--line:#e3dccc;--white:#fffdf8;--pale:#f2f2e9;
+  --sans:"PingFang SC","Microsoft YaHei",sans-serif;
+  --kai:"Kaiti SC","STKaiti","KaiTi",var(--serif);
+}
+body{font-family:var(--sans)}
+body:before{background:url("米白宣纸-新版.png") center/cover no-repeat;opacity:.7;mix-blend-mode:normal}
+header{background:transparent;border-bottom:1px solid var(--line)}
+h1,h2,.lead h1,.topic,.entry,.para,.prose,textarea{font-family:var(--sans)}
+article h1{font-family:var(--kai)}
+.print .prose{font-family:var(--serif)}
+main{max-width:760px;padding:clamp(48px,9vh,104px) 30px 64px}
+main[data-page=book]{max-width:760px}
+.lead{padding:0 0 14px}
+.lead h1{font-size:clamp(28px,3.7vw,42px);margin:22px 0 16px}
+.lead .actions{margin:30px 0 0;gap:14px}
+.topicHead{margin-top:54px;padding-top:28px;border-top:1px solid var(--line)}
+.topics{gap:6px clamp(22px,4vw,46px);margin:20px 0 24px}
+.topic,.topic.done,.topic.lit{background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;padding:13px 4px;min-height:58px;font-weight:450;font-size:16px}
+.topic:hover{background:var(--pale)}
+.primary{box-shadow:none}
+.border{background:transparent}
+.reply{background:#e8ecdf80;border-left-color:#b2bb9f}
+.chat{padding:clamp(40px,7vh,76px) 0 56px}
+.composer .actions{margin-top:26px}
+article{padding-top:44px}
+.print{outline:none;margin:34px auto;padding:20px 0}
+article h1{margin-bottom:32px}
+.words{margin-top:30px}
+@media(max-width:480px){
+  main{padding:42px 20px 52px}
+  .topicHead{margin-top:36px;padding-top:22px}
+  .topics{gap:4px 20px}
+  .lead .actions{gap:6px}
+  .chat{padding:42px 0 36px}
+}
+</style>
+<header><div class="brand"><svg width="28" height="30" viewBox="0 0 28 30" aria-hidden="true"><path fill="currentColor" d="M1 5Q10 5 13 11V28Q9 23 1 23M27 5Q18 5 15 11V28Q19 23 27 23"/><circle cx="14" cy="4" r="3" fill="currentColor"/></svg>凡人传</div><nav aria-label="主导航"><button data-go="home">主题</button><button data-go="talk">采访</button><button data-go="book">我的书</button></nav><div class="tools"><button data-go="archive" aria-label="讲述记录"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6M12 6v6l4 3"/></svg>讲述记录</button><span class="avatar">秀</span></div></header>
+<main></main><footer>交互样稿 · 采访支持本机录音，不自动转写。AI 修改与扫码为演示，刷新后内容清空。</footer>
+<input hidden type="file" accept="image/*" multiple>
+<script>
+const main=document.querySelector('main'),picker=document.querySelector('input')
+const titles=['小时候的家','我的外婆','上学的日子','第一份工作','我的朋友','家里的饭菜','喜欢做的事','住过的城市','现在的我']
+const questions=['小时候，你家门口是什么样的？','你和小芳是怎么摘枇杷的？','放学路上，你们最爱去哪儿？','还记得第一天上班是谁带你去的吗？','说起朋友，你最先想起谁？','家里人常做的那道菜是什么？','有空的时候，你喜欢做些什么？','刚搬过去的时候，你住在哪儿？','最近有什么事想记下来？']
+const answers=['家门口有条河，夏天上岸的时候，脚底下全是沙子。','我们俩拿竹竿去打。熟的没打下来，青的倒掉了一地。','我们爱绕到河边。车往草地上一放，就去看人家钓鱼。','我跟着姐姐骑车去的。她把车停好，指给我看哪个是车间。','小芳每天来找我，楼下按两声铃，我就知道是她。','我妈做葱油面，葱要慢慢熬。','我喜欢养花，窗台上有三盆茉莉。','我在车站后面租了间小屋，晚上听得见火车。','最近我又开始学骑车了。']
+const subjects=['家门口的河','外婆家的枇杷树','我和小芳骑车上学','第一次进厂','楼下的车铃','妈妈的葱油面','窗台上的茉莉','车站后面的小屋','又开始骑车了']
+const stories=subjects.map((name,index)=>({name,parts:[],photos:[],history:[],fresh:false,chapter:index}))
+stories[0].parts=[answers[0]]
+stories[1].parts=['外婆家门口有一棵枇杷树。每年枇杷一黄，我和小芳就往她家跑。',answers[1]];stories[1].fresh=true
+stories[2].parts=['小芳每天骑车到楼下，按两下铃。我一听就知道是她。有时候我辫子才扎好一边。']
+stories[5].parts=[answers[5]]
+stories.push({name:'外婆做的红烧肉',parts:['过年外婆才烧肉。我就蹲在灶台旁边等着。','她偷偷夹一块给我，说，快吃，别让你妈看见。'],photos:[],history:[],fresh:false,chapter:1})
+const chapterPhotos=titles.map(()=>[]),done=new Set([0]),drafts=new Map()
+let current=2,story=1,part=0,scope='paragraph',clock,proposal,photoTarget,view='home'
+const mic='<svg width="20" height="24" viewBox="0 0 22 26" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="7" y="2" width="8" height="14" rx="4"/><path d="M3 11a8 8 0 0 0 16 0M11 19v6"/></svg>'
+const escapeText=value=>value.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const button=(action,label,style='')=>'<button data-go="'+action+'" class="'+style+'">'+label+'</button>'
+const figures=photos=>photos.map(url=>'<figure><img alt="本次添加的照片" src="'+url+'"></figure>').join('')
+const primary=(action,label)=>button(action,label,'primary')
+function show(page,html){
+ clearInterval(clock);view=page
+ document.querySelectorAll('nav button').forEach(tab=>{tab.removeAttribute('aria-current');if(tab.dataset.go===page)tab.setAttribute('aria-current','page')})
+ main.dataset.page=page;main.innerHTML=html
+ const title=main.querySelector('h1')
+ title.tabIndex=-1;title.focus({preventScroll:true});window.scrollTo(0,0)
+}
+const paths=[
+'M2 11L12 3l10 8M5 10v11h14V10M10 21v-7h4v7',
+'M12 21C10 19 3 14 3 8a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6-7 11-9 13Z',
+'M2 5q6-2 10 1 4-3 10-1v15q-6-2-10 1-4-3-10-1ZM12 6v15',
+'M3 7h18v13H3ZM8 7V4h8v3M3 11q9 5 18 0M12 12v3',
+'M12 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM1 20a7 6 0 0 1 14 0M16 5a4 4 0 0 1 0 7m1 3q5 0 5 5',
+'M2 11h20q-1 9-10 9T2 11ZM9 21h6M8 7Q6 5 8 3m5 4q-2-2 0-4m5 4q-2-2 0-4',
+'M5 18Q0 5 21 3q0 19-16 15ZM3 21 15 9',
+'M2 21h20M4 21V5l10-2v18m0-13h6v13M8 8h2m-2 4h2m-2 4h2m7-4h.5M17 16h.5',
+'M18 12a6 6 0 1 1-12 0 6 6 0 1 1 12 0ZM12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4',
+'M9 5l7 7-7 7','M5 12l5 5L20 6','M4 12h16m-6-6 6 6-6 6']
+const icon=(num,size=24)=>'<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[num]+'"/></svg>'
+const follow=['上岸以后，你们一般去哪儿？','小芳在树下做什么呢？','那儿钓鱼的人，你们认识吗？','进了车间，先看到的是什么？','你们是怎么认识的？','那碗面里还会放些什么？','第一盆茉莉是怎么来的？','你还记得屋子里的摆设吗？','这次是在哪儿练车的？']
+const records=stories.map((item,index)=>({index,title:item.name,words:item.parts.join(' '),date:['12 月 10 日','12 月 15 日','12 月 14 日','','','12 月 11 日','','','','12 月 12 日'][index]})).filter(record=>record.words).sort((left,right)=>right.date.localeCompare(left.date))
+let recent=2,archiveMode='date'
+function topicButton(title,index){
+ const status=done.has(index)?'done':records.some(entry=>stories[entry.index].chapter===index)?'lit':''
+ const label=status==='done'?'暂时聊完':status?'已点亮':'还没聊'
+ return '<button class="topic '+status+'" data-go="ask:'+index+'" aria-label="'+title+'，'+label+'">'+title+'<span class="mark" aria-hidden="true">'+(status==='done'?icon(10,13):'')+'</span></button>'
+}
+function home(){
+ const count=new Set(records.map(entry=>stories[entry.index].chapter)).size
+ const next=titles.findIndex((title,index)=>!records.some(entry=>stories[entry.index].chapter===index))
+ const currentItem=stories[recent]
+ const cue=recent===2&&currentItem.parts.length===1?'上次讲到小芳在楼下按了两下车铃。':'上次聊到了《'+currentItem.name+'》。'
+ show('home','<section class="lead"><div class="eyebrow">第 7 天　/　30 天计划</div><h1>秀兰，今天想聊什么？</h1><p>'+cue+'</p><div class="actions">'+primary('ask:'+recent,mic+' 接着聊'+titles[recent])+(next>=0?button('ask:'+next,'聊聊'+titles[next]+icon(11,18)):'')+'</div></section><div class="row topicHead"><h2>我的话题</h2><small>已点亮 <b>'+count+'</b> 个</small></div><div class="topics">'+titles.map(topicButton).join('')+'</div><div class="legend"><span><i class="mark"></i>还没聊</span><span class="lit"><i class="mark"></i>已点亮</span><span class="done"><i class="mark">'+icon(10,13)+'</i>暂时聊完，随时可补充</span></div>')
+}
+let session=null
+function promptFor(turns){
+ if(!turns.length)return questions[current]
+ if(turns.length===1&&turns[0].text===answers[current])return follow[current]
+ return '还想补充点什么吗？'
+}
+function playback(turn,index){
+ if(turn.text)return escapeText(turn.text)
+ return '<small>第 '+(index+1)+' 条留言 · 原声</small><audio controls preload="metadata" src="'+turn.url+'"></audio><a href="'+turn.url+'" download="凡人传-'+turn.id+'.'+turn.ext+'">下载这段录音</a>'
+}
+function appendTurn(turn){
+ const turns=drafts.get(current)||[]
+ turns.push(turn);drafts.set(current,turns);talk()
+}
+function talk(){
+ const turns=drafts.get(current)||[],more=turns.length>0
+ const thread=turns.map((turn,index)=>'<div class="reply">'+playback(turn,index)+'</div>').join('')
+ show('talk','<div class="row">'+button('home','‹　换个话题','green')+button('finish','今天先聊到这里','border')+'</div><div class="chat"><div class="eyebrow">'+titles[current]+'</div><h1>'+questions[current]+'</h1>'+thread+(more?'<h2>'+promptFor(turns)+'</h2>':'')+'</div><div class="composer"><div class="actions">'+primary('record',mic+(more?' 语音补充':' 点一下说话'))+button('type',more?'打字补充':'打字回答')+(more?button('finish','结束并整理','border'):'')+'</div><small>录音不上传，刷新后会丢失。重要内容请下载留存。</small><br>'+button('demo','用示例体验','hint')+'</div>')
+ if(more)main.querySelector('.composer').scrollIntoView?.({block:'nearest'})
+}
+function closeMic(keep){
+ const active=session
+ if(!active)return
+ active.keep=keep
+ if(!keep)session=null
+ if(active.recorder&&active.recorder.state!=='inactive')active.recorder.stop()
+ active.stream?.getTracks().forEach(track=>track.stop())
+ clearInterval(clock)
+}
+window.addEventListener('pagehide',()=>closeMic(false))
+async function listen(){
+ const active={keep:false}
+ session=active
+ const prompt=promptFor(drafts.get(current)||[])
+ show('talk','<section class="center"><h1>'+prompt+'</h1><p role="status">请允许使用麦克风，授权后开始录音。</p>'+button('talk','取消')+'</section>')
+ function fail(){
+  if(session!==active)return
+  closeMic(false)
+  show('talk','<section class="center"><h1>没有录到声音</h1><p>请在浏览器中允许麦克风权限，或换用支持录音的浏览器。之前的留言仍在。</p><div class="actions">'+primary('record','重试')+button('type','打字补充')+button('talk','返回采访')+'</div></section>')
+ }
+ try{
+  active.stream=await navigator.mediaDevices.getUserMedia({audio:true})
+  if(session!==active){active.stream.getTracks().forEach(track=>track.stop());return}
+  const recorder=active.recorder=new MediaRecorder(active.stream),chunks=[]
+  recorder.ondataavailable=event=>{if(event.data.size)chunks.push(event.data)}
+  recorder.onerror=fail
+  recorder.onstop=()=>{
+   if(session!==active)return
+   if(!chunks.length||!active.keep){fail();return}
+   session=null
+   const mime=recorder.mimeType||chunks[0].type
+   const url=URL.createObjectURL(new Blob(chunks,{type:mime}))
+   appendTurn({url,id:Date.now(),ext:mime.includes('mp4')?'m4a':mime.includes('ogg')?'ogg':'webm'})
+  }
+  recorder.start(1000)
+  record(false)
+ }catch{fail()}
+}
+function record(edit){
+ const bars=Array.from({length:32},(_,num)=>'<i style="--height:'+Math.round(9+34*Math.abs(Math.cos(num*1.3))*Math.sin(num/10))+'px;--delay:-'+num*.17+'s"></i>').join('')
+ show(edit?'book':'talk','<section class="center"><small>'+(edit?'修改范围　/　'+(scope==='whole'?'整个故事':'整个段落'):titles[current])+'</small><h1>'+(edit?'想怎么改？':promptFor(drafts.get(current)||[]))+'</h1><div aria-hidden="true" class="soundline">'+bars+'</div><div class="timer">00:00</div><p class="hint">'+(edit?'模拟语音修改，不开启麦克风。':'正在录音 · 停顿不会结束录音')+'</p>'+(edit?'<p class="reply">示例：把长句拆短一点，原话尽量不动。</p>':'')+'<div class="actions">'+primary(edit?'suggest':'send',icon(10,20)+' 我讲完了')+button(edit?'edit':'talk','取消')+'</div></section>')
+ const start=Date.now();clock=setInterval(()=>{const seconds=Math.floor((Date.now()-start)/1000);main.querySelector('.timer').textContent=[Math.floor(seconds/60),seconds%60].map(value=>String(value).padStart(2,'0')).join(':')},500)
+}
+function finish(){
+ const item=stories[current],draft=drafts.get(current),first=!item.parts.length
+ if(!draft)return home()
+ const additions=[...new Set(draft.map(turn=>turn.text).filter(text=>text&&!item.parts.includes(text)))]
+ const hasAudio=draft.some(turn=>turn.url)
+ const added=additions.length>0
+ records.unshift({index:current,title:item.name,turns:draft,date:'今天'})
+ if(added){update(item,[...item.parts,...additions],'本次讲述');item.fresh=true}
+ if(hasAudio||added)done.delete(current)
+ if(first&&!added){
+  drafts.delete(current);recent=current
+  show('talk','<section class="center"><h1>原声已放入讲述记录</h1><p>暂未转写成文字。离开页面前，请下载原声。</p><div class="actions">'+primary('source:0','回听与下载')+button('home','回到主题')+'</div></section>')
+  return
+ }
+ drafts.delete(current);recent=current
+ show('talk','<section class="center"><div class="heroIcon">'+icon(current,34)+'</div><h1>'+(first?'点亮了「'+titles[current]+'」':added?'给故事补了一段':'这段原话已保留')+'</h1><p>《'+item.name+'》</p>'+(hasAudio?'<p class="hint">语音未转写，已单独放入本次讲述记录。</p>'+button('source:0','回听与下载','green'):'')+'<div class="actions">'+primary('open:'+current,'看看书稿')+button('toggle',done.has(current)?'重新打开主题':'这个主题暂时聊完了')+'</div>'+button('home','回到主题')+'</section>')
+}
+function book(){
+ let number=0
+ const content=titles.map((title,index)=>{
+ if(!stories[index].parts.length)return ''
+ number++
+ return '<h2 class="chapter">第 '+number+' 章　'+title+'</h2>'+stories.map((item,num)=>item.chapter===index?button('open:'+num,'<span>'+item.name+(item.fresh?'<span class="new">'+(item.history[0]?.old.length?'补充':'新')+'</span>':'')+'</span><span>'+icon(9,18)+'</span>','entry'):'').join('')
+ }).join('')
+ show('book','<div class="eyebrow">陈秀兰　口述</div><h1>我的回忆录</h1><p class="hint">'+number+' 章　·　'+stories.filter(item=>item.parts.length).length+' 篇故事</p>'+content)
+}
+function archive(){
+ const list=records.map((item,index)=>({...item,id:index}))
+ if(archiveMode==='subject')list.sort((left,right)=>stories[left.index].chapter-stories[right.index].chapter)
+ show('archive','<h1>讲述记录</h1><div class="actions">'+button('date','按日期',archiveMode==='date'?'primary':'border')+button('subject','按主题',archiveMode==='subject'?'primary':'border')+'</div>'+list.map(item=>button('source:'+item.id,'<span>'+item.title+'</span><span class="sub">'+(archiveMode==='date'?item.date:titles[stories[item.index].chapter])+icon(9,17)+'</span>','entry')).join(''))
+}
+function source(index){
+ const record=records[index]
+ const body=record.turns?record.turns.map((turn,num)=>'<div class="prose">'+playback(turn,num)+'</div>').join(''):'<p class="prose">'+escapeText(record.words)+'</p>'
+ show('archive',button('archive','‹　讲述记录')+'<h1>'+record.title+'</h1><small>'+record.date+'　/　原始讲述</small>'+body+(stories[record.index].parts.length?button('open:'+record.index,'查看对应书稿　→','green'):button('ask:'+record.index,'继续讲述','green')))
+}
+function article(preview=false){
+ const item=stories[story],chapter=item.chapter;item.fresh=false
+ const sources=records.map((entry,index)=>entry.index===story?button('source:'+index,'<span>'+entry.date+'　原话</span><span>'+icon(9,16)+'</span>','entry'):'').join('')
+ const body=item.parts.map((para,index)=>preview?'<p class="prose">'+escapeText(para)+'</p>':button('part:'+index,escapeText(para),'para')).join('')
+ const qr='<div class="qr"><svg width="74" height="74" viewBox="0 0 54 54" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="3" d="M2 18V2H18M36 2H52V18M2 36V52H18M36 52H52V36M16 24V30M23 17V37M30 21V33M37 24V30"/></svg><div>扫码听这篇故事的原声<br><small>此处预留二维码，只关联本人确认的片段。</small></div></div>'
+ show('book','<div class="row">'+button('book','‹　目录')+button(preview?'article':'preview',preview?'返回修改':'成书预览','border')+'</div><article class="'+(preview?'print':'')+'"><small class="green">'+titles[chapter]+'</small>'+figures(chapterPhotos[chapter])+'<h1>'+item.name+'</h1>'+(preview?'':'<small>点段落改字，或用语音改整篇。</small>')+figures(item.photos)+'<div class="words">'+body+'</div></article>'+(preview?qr:'<div class="actions">'+primary('whole',mic+' 语音改整篇')+button('photo','＋ 故事照片')+button('chapter','＋ 章节照片')+button('history','修改记录')+'</div><hr><details><summary>查看这篇故事的原话</summary>'+sources+'</details>'))
+}
+function update(item,parts,author){
+ item.history.push({old:item.parts.slice(),author,time:new Date().toLocaleTimeString('zh-CN')});item.parts=parts
+}
+function edit(){
+ const whole=scope==='whole'
+ show('book','<small>'+stories[story].name+'</small><h1>'+(whole?'修改整个故事':'修改第 '+(part+1)+' 段')+'</h1><textarea aria-label="修改文字"></textarea><div class="actions">'+primary('save','保存文字')+button('speak',mic+(whole?'语音改整篇':'语音改整段'),'border')+button('article','取消')+'</div>')
+ const field=main.querySelector('textarea');field.value=whole?stories[story].parts.join('\n\n'):stories[story].parts[part];field.focus()
+}
+function revised(value){const parts=stories[story].parts.slice();if(scope==='whole')return value.split(/\n+/).filter(Boolean);parts[part]=value;return parts}
+function action(value){
+ const [name,arg]=value.split(':'),num=Number(arg),item=stories[story]
+ if(session&&name!=='send')closeMic(false)
+ if(name==='home')home()
+ if(name==='archive')archive()
+ if(name==='date'||name==='subject'){archiveMode=name;archive()}
+ if(name==='source')source(num)
+ if(name==='ask'){current=num;talk()}
+ if(name==='talk')talk()
+ if(name==='toggle'){if(done.has(current))done.delete(current);else done.add(current);home()}
+ if(name==='record')listen()
+ if(name==='demo')appendTurn({text:drafts.has(current)?'那天的事，我到现在还记得。':answers[current]})
+ if(name==='send'){main.querySelector('[data-go="send"]').disabled=true;closeMic(true)}
+ if(name==='type'){show('talk','<h1>'+promptFor(drafts.get(current)||[])+'</h1><textarea aria-label="写下回忆"></textarea><div class="actions">'+primary('typed','写好了')+button('talk','取消')+'</div>');main.querySelector('textarea').focus()}
+ if(name==='typed'||name==='save'){
+ const field=main.querySelector('textarea'),content=field.value.trim()
+ if(!content){field.focus();return}
+ if(name==='typed'){appendTurn({text:content})}else{update(item,revised(content),'本人');article()}
+ }
+ if(name==='finish')finish()
+ if(name==='book')book()
+ if(name==='open'){story=num;article()}
+ if(name==='article'||name==='preview')article(name==='preview')
+ if(name==='part'){scope='paragraph';part=num;edit()}
+ if(name==='whole'){scope='whole';record(true)}
+ if(name==='edit')edit()
+ if(name==='speak')record(true)
+ if(name==='suggest'){
+ const old=scope==='whole'?item.parts.join('\n\n'):item.parts[part]
+ proposal=old.replace(/，/g,'。').replace(/。(?=[^”\n])/g,'。\n')
+ show('book','<h1>确认修改 · '+(scope==='whole'?'整篇故事':'整个段落')+'</h1><small>模拟建议，尚未改动原文</small><h2>原文</h2><p class="prose">'+escapeText(old)+'</p><h2>建议稿</h2><p class="prose">'+escapeText(proposal)+'</p><div class="actions">'+primary('article','保留原文')+button('apply','采用建议','border')+'</div>')
+ }
+ if(name==='apply'){update(item,revised(proposal),'AI 示例 · 本人确认');article()}
+ if(name==='history')show('book',button('article','‹　返回故事')+'<h1>修改记录</h1>'+(item.history.slice().reverse().map(entry=>'<h2>'+entry.time+'　'+entry.author+'</h2><small>修改前</small><p class="prose">'+escapeText(entry.old.join('\n')||'新建故事')+'</p>').join('')||'本次尚未修改。'))
+ if(name==='chapter'||name==='photo'){photoTarget=name==='chapter'?chapterPhotos[item.chapter]:item.photos;picker.click()}
+}
+picker.onchange=()=>{for(const file of picker.files)if(file.type.startsWith('image/'))photoTarget.push(URL.createObjectURL(file));picker.value='';article()}
+document.addEventListener('click',event=>{const target=event.target.closest('[data-go]');if(target)action(target.dataset.go)})
+home()
+</script>
+</html>
